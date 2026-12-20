@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>درجات مادة الأخلاقيات للصف الرابع</title>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#080c24; --bg2:#1a1147; --violet:#7c5cff; --cyan:#22d3ee; --pink:#ff5ca8; --gold:#ffcf5a;
+  --glass:rgba(255,255,255,.07); --glass-b:rgba(255,255,255,.16); --txt:#eef0ff; --muted:#9aa0d0;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',Tahoma,sans-serif;color:var(--txt);min-height:100vh;padding-bottom:60px;
+  background:
+   radial-gradient(900px 500px at 85% -10%,rgba(124,92,255,.55),transparent 60%),
+   radial-gradient(700px 500px at 0% 20%,rgba(34,211,238,.28),transparent 60%),
+   radial-gradient(600px 400px at 60% 110%,rgba(255,92,168,.25),transparent 60%),
+   linear-gradient(180deg,var(--bg2),var(--bg1) 70%);
+  background-attachment:fixed;overflow-x:hidden}
+
+/* floating 3D shapes */
+.orb{position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(.3px)}
+.o1{width:130px;height:130px;top:12%;left:-30px;background:radial-gradient(circle at 30% 28%,#9ff0ff,#22d3ee 40%,#0a5a73);box-shadow:0 30px 50px rgba(0,0,0,.45);animation:fl 9s ease-in-out infinite}
+.o2{width:90px;height:90px;bottom:14%;right:-20px;background:radial-gradient(circle at 30% 28%,#ffc0e0,#ff5ca8 45%,#6d1450);box-shadow:0 24px 40px rgba(0,0,0,.45);animation:fl 11s ease-in-out infinite reverse}
+@keyframes fl{50%{transform:translateY(-22px)}}
+
+header{position:relative;z-index:1;text-align:center;padding:46px 16px 26px;perspective:900px}
+.name{display:inline-block;font-family:'Reem Kufi','Tajawal',serif;font-weight:700;font-size:clamp(38px,10vw,72px);line-height:1.2;color:#fff7dc;
+  transform-style:preserve-3d;transition:transform .15s ease-out;
+  text-shadow:
+   0 1px 0 #f1c24b,0 2px 0 #e0ad2f,0 3px 0 #cf9a1f,0 4px 0 #b98616,0 5px 0 #a3730f,0 6px 0 #8d620a,
+   0 12px 14px rgba(0,0,0,.45),0 24px 40px rgba(124,92,255,.5)}
+.sub{margin-top:14px;font-size:clamp(17px,4vw,22px);font-weight:500;color:var(--muted)}
+
+main{position:relative;z-index:1;max-width:700px;margin:0 auto;padding:0 14px}
+
+.search{position:sticky;top:10px;z-index:5;display:flex;align-items:center;gap:10px;padding:0 18px;border-radius:20px;
+  background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05));
+  border:1px solid var(--glass-b);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  box-shadow:0 18px 40px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.25);transition:box-shadow .2s,transform .2s}
+.search:focus-within{transform:translateY(-2px);box-shadow:0 22px 50px rgba(124,92,255,.45),0 0 0 2px var(--cyan),inset 0 1px 0 rgba(255,255,255,.3)}
+.search svg{flex:none;width:22px;height:22px;stroke:var(--cyan);fill:none;stroke-width:2.2}
+.search input{flex:1;border:0;outline:0;background:transparent;font:inherit;font-size:19px;padding:17px 4px;color:#fff}
+.search input::placeholder{color:rgba(238,240,255,.35)}
+.search input::-webkit-search-cancel-button{filter:invert(1)}
+
+.count{margin:18px 6px 6px;color:var(--muted);font-size:14px}
+.letter{margin:22px 4px 10px;display:flex;align-items:center;gap:12px}
+.letter b{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-family:'Reem Kufi',serif;font-size:24px;color:#fff;
+  background:linear-gradient(145deg,var(--violet),#4b2fd1);box-shadow:0 6px 0 #2f1b92,0 14px 22px rgba(0,0,0,.4)}
+.letter i{flex:1;height:2px;background:linear-gradient(90deg,var(--glass-b),transparent);border-radius:2px}
+ul{list-style:none;padding:0;display:grid;gap:12px;perspective:1000px}
+li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-radius:18px;
+  background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.04));
+  border:1px solid var(--glass-b);box-shadow:0 10px 24px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.2);
+  transition:transform .2s ease,box-shadow .2s ease;transform-style:preserve-3d}
+li:hover{transform:translateY(-3px) rotateX(5deg) scale(1.015);box-shadow:0 20px 34px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.3)}
+li .n{font-size:18px;font-weight:500}
+li .g{flex:none;min-width:54px;text-align:center;font-family:'Reem Kufi',serif;font-weight:700;font-size:22px;color:#06222b;padding:6px 12px;border-radius:14px;
+  background:linear-gradient(160deg,#7cf0ff,var(--cyan));box-shadow:0 5px 0 #0e7d94,0 10px 16px rgba(0,0,0,.35)}
+li.hit{border-color:var(--cyan);box-shadow:0 0 0 2px rgba(34,211,238,.6),0 16px 34px rgba(34,211,238,.25)}
+li.me{border-color:var(--gold);background:linear-gradient(160deg,rgba(255,207,90,.28),rgba(255,207,90,.06))}
+li.me .n{font-weight:700;color:var(--gold)}
+li.me .g{background:linear-gradient(160deg,#ffe596,var(--gold));box-shadow:0 5px 0 #b98616,0 10px 16px rgba(0,0,0,.35)}
+mark{background:rgba(255,207,90,.35);color:inherit;border-radius:4px;padding:0 2px}
+.empty{text-align:center;color:var(--muted);padding:30px 12px;border:1px dashed var(--glass-b);border-radius:18px;background:var(--glass)}
+@media (prefers-reduced-motion:reduce){.orb{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div>
+
+<header>
+  <div class="name" id="name">علي عبد الله حسن</div>
+  <p class="sub">درجات مادة الأخلاقيات للصف الرابع</p>
+</header>
+
+<main>
+  <label class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <input id="q" type="search" placeholder="اكتب اسمك" autocomplete="off" aria-label="ابحث عن اسمك">
+  </label>
+  <div class="count" id="count"></div>
+  <div id="out"></div>
+</main>
+
+<script>
+const RAW = `
+علي عبد الله حسن|38
+محمد وليد جاسم|40
+عدي الغزوان|39
+ياسر محمد اسماعيل|39
+رفل محمد|38
+نور عبد الكريم|38
+هديل موسى|38
+نوال حميد|37
+مريم مهاوش|37
+محمود احمد نايف|36
+هاشم ادريس|35
+يوسف علاء|35
+نزهان أحمد|34
+هيثم سبهان|34
+همام عبد العزيز|34
+ياسر محمد|34
+نبراس سعيد|33
+معتز طالب|33
+عبد الرحمن محمد عواد|27
+عباس محمود محمد|28
+طارق كامل|32
+سعود عبد الكريم|37
+شهد عبد الله|34
+سيف الدولة محمد|26
+شرحبيل فرحان|30
+طه صالح|34
+علي عبد الله عزيز|28
+عجاج احمد|36
+طارق زياد|32
+عبد الإله محمد جاسم|26
+عماد علي مرعي|35
+عبد الرحمن فراس|37
+عبد الله خالد|32
+سيف علاء|34
+عبد الجبار علي|37
+عمر ابراهيم|34
+علي صبار|30
+شروق محمد|35
+عبد الله هاني|40
+عبد الحافظ فلاح|35
+معتز عباس|35
+سفيان عايد|38
+علي سالم يونس|36
+شيماء احمد محمد|40
+رسل|39
+عبد الله مقداد|33
+ضحى زهير|29
+عبد الواحد احمد|35
+طيبة ثائر|36
+علي حسن محمد|26
+محمد مطلق|35
+مريم يونس|37
+مديان صهيب|36
+يوسف ليث|35
+هبة هاني|36
+يوسف فوزان|33
+نواف حميد|32
+نبيل اسماعيل|26
+معتز محمود محمد|38
+عمر خالد حبيب|33
+عمر جرجيس|33
+ماجد محمود خضر|31
+كريم مازن|38
+فتوح اسماعيل|37
+محمد صالح حسين|33
+محمد فرحان احمد|32
+عمر محمد احمد|39
+مجد|36
+كرار عبد الستار|31
+محمد حميد محمود|32
+محمد حسن صالح|28
+محمد حسن|37
+محمد سليمان حميد|36
+محمد علي حسين|20
+محمد سعد محمد|38
+غدير حسن|37
+فوزان ذياب|31
+محمد داود سليمان|37
+عمر فاضل علي|32
+فلاح فتحي|37
+محمد فرحان اخليف|39
+محمد عبد الجليل|36
+محمد حبش حسين|38
+فاطمة جلال|32
+محمد ضياء دهش|40
+محمد قاسم داود|37
+محمد خلف|36
+غزوان قحطان|40
+عمر عزيز فتحي|36
+فارس خلف|33
+فيصل فواز|34
+ضحى نبيل|27
+عبد الاله عمار|28
+عبد الله محمد عواد|25
+عثمان حبيب|10
+عماد صلاح|40
+نور طه محمود|39
+يونس جمعة عبد الله|34
+محمد كريم|36
+يوسف علي|37
+منار يونس|37
+نبأ محمد|39
+موسى سيف|38
+نغم محمد احمد|37
+منار رائد|39
+نور مهدي صدام|38
+لارا غسان|37
+محمد لازم|38
+نور ضياء|37
+مصطفى محمد زيدان|38
+مصطفى محمد|35
+عبد الله يونس حسين|40
+`;
+
+const norm = s => s.replace(/[\u064B-\u065F\u0640\u0670]/g,'')
+  .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
+  .replace(/[^\u0621-\u064Aa-z0-9\s]/gi,' ').replace(/\s+/g,' ').trim().toLowerCase();
+
+const seen = new Set(), students = [];
+RAW.trim().split('\n').forEach(l=>{
+  const [name,grade] = l.split('|');
+  const k = norm(name);
+  if(!seen.has(k)){ seen.add(k); students.push({name, grade:+grade, key:k, key2:k.replace(/ /g,''), toks:k.split(' ')}); }
+});
+// alphabetical order
+const ABC = ' ابتثجحخدذرزسشصضطظعغفقكلمنهوءيئؤ';
+const rank = c => { const i = ABC.indexOf(c); return i < 0 ? 99 : i; };
+function cmp(a,b){
+  const n = Math.min(a.length,b.length);
+  for(let i=0;i<n;i++){ const d = rank(a[i])-rank(b[i]); if(d) return d; }
+  return a.length-b.length;
+}
+students.sort((a,b)=>cmp(a.key,b.key));
+
+const out = document.getElementById('out'), count = document.getElementById('count'), q = document.getElementById('q');
+const esc = s => s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const ME = norm('علي عبد الله حسن');
+const letterOf = s => s.key.charAt(0) === 'ا' ? 'أ' : s.key.charAt(0);
+
+function lev(a,b){
+  const m=a.length,n=b.length; if(!m) return n; if(!n) return m;
+  let p=Array.from({length:n+1},(_,i)=>i);
+  for(let i=1;i<=m;i++){
+    const c=[i];
+    for(let j=1;j<=n;j++) c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));
+    p=c;
+  }
+  return p[n];
+}
+const sim = (a,b)=> 1 - lev(a,b)/Math.max(a.length,b.length,1);
+
+function score(s, qWords, q2){
+  // whole-name similarity (spaces ignored)
+  const whole = sim(q2, s.key2);
+  const part = s.key2.includes(q2) ? 1 : 0;
+  // word-by-word similarity
+  let tot = 0;
+  qWords.forEach(w=>{ tot += Math.max(...s.toks.map(t=>Math.max(sim(w,t), t.includes(w)&&w.length>2 ? .9 : 0))); });
+  const words = tot/qWords.length;
+  return Math.max(whole, part, words*0.97);
+}
+
+function row(s, cls){
+  return `<li class="${cls}"><span class="n">${esc(s.name)}</span><span class="g">${s.grade}</span></li>`;
+}
+
+function render(){
+  const term = norm(q.value);
+  if(!term){
+    count.textContent = `عدد الطلاب: ${students.length}`;
+    out.innerHTML = grouped(students, '');
+    return;
+  }
+  const words = term.split(' '), q2 = term.replace(/ /g,'');
+  // 1) exact-ish matches: every word inside the name, or the spaceless text inside the spaceless name
+  let res = students.filter(s => words.every(w => s.key.includes(w)) || s.key2.includes(q2));
+  if(res.length){
+    count.textContent = `نتائج البحث: ${res.length}`;
+    out.innerHTML = grouped(res, 'hit');
+    return;
+  }
+  // 2) closest matches
+  const ranked = students.map(s=>({s, sc:score(s,words,q2)})).sort((x,y)=>y.sc-x.sc);
+  const best = ranked[0].sc;
+  const close = ranked.filter(r=>r.sc>=Math.max(.5,best-.08)).slice(0,5);
+  if(best < .5){
+    count.textContent = '';
+    out.innerHTML = '<div class="empty">لم نجد اسماً قريباً. جرّب كتابة جزء من الاسم.</div>';
+    return;
+  }
+  count.textContent = 'لا يوجد تطابق تام، هذه أقرب النتائج:';
+  out.innerHTML = '<ul>' + close.map(r=>row(r.s,'hit')).join('') + '</ul>';
+}
+
+function grouped(list, cls){
+  let html = '', cur = '';
+  list.forEach(s=>{
+    const L = letterOf(s);
+    if(L !== cur){
+      if(cur) html += '</ul>';
+      cur = L;
+      html += `<div class="letter"><b>${L}</b><i></i></div><ul>`;
+    }
+    html += row(s, cls);
+  });
+  return html + '</ul>';
+}
+q.addEventListener('input',render);
+render();
+
+// subtle 3D tilt on the name
+const nm = document.getElementById('name');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  addEventListener('pointermove',e=>{
+    const x = (e.clientX/innerWidth-.5), y = (e.clientY/innerHeight-.5);
+    nm.style.transform = `rotateY(${x*18}deg) rotateX(${-y*14}deg)`;
+  });
+}
+</script>
+</body>
+</html>
